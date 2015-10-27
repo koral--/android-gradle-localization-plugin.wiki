@@ -1,4 +1,4 @@
-# Array
+# Arrays
 Look at http://developer.android.com/guide/topics/resources/string-resource.html#StringArray
 In CSV/XLS(X) square brackets at the end of name mean that is an array, not a single string. Eg. the following CSV part:
 
