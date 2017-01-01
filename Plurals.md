@@ -1,11 +1,10 @@
 # Plurals
-Look at http://developer.android.com/guide/topics/resources/string-resource.html#Plurals
-In CSV/XLS(X) text in square brackets is a quantity. Eg the following CSV part:
+In CSV/XLS(X) text in square brackets is a quantity. Eg the following CSV fragment:
 ```csv
 cow[one]  ,cow
 cow[other],cows
 ```
-should produce something like this
+will produce the following XML:
 ```xml
 <plurals name="cow">
         <item quantity="one">cow</item>
@@ -17,4 +16,4 @@ Then if you use:
 String cowsFound = getResources().getQuantityString(R.plurals.cow, count);
 ```
 `cowsFound` will contain `"cow"` if count is 1 or `"cows"` otherwise if locale is English (or other which distinguishes that quantities).
-Only quantities listed in mentioned link are supported and only that which matches grammar rules from locale's language will be used at runtime (eg. `zero` won't work in English even if `count==0`). If you place such redundant quantities in languages which don't use them lint will show a warning. On the other hand if you miss some relevant quantity for given language lint will show an error. If ignore that error (eg. use only `zero` in default locale and locale at runtime is English)`Resources$NotFoundException` will be thrown at runtime.
+Only quantities [supported by Android](http://developer.android.com/guide/topics/resources/string-resource.html#Plurals) can be used and only that which matches grammar rules from locale's language will be used at runtime (eg. `zero` won't work in English even if `count == 0`). If you place such redundant quantities in languages which don't use them lint will show a warning. On the other hand if you miss some relevant quantity for given language lint will show an error. If that error is ignored (eg. use only `zero` in default locale and locale at runtime is English)`Resources$NotFoundException` will be thrown at runtime.
