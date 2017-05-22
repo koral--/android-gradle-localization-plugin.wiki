@@ -1,5 +1,5 @@
 # Plurals
-In CSV/XLS(X) text in square brackets is a quantity. Eg the following CSV fragment:
+In CSV/XLS(X) text in square brackets is a quantity. E.g. the following CSV fragment:
 ```csv
 cow[one]  ,cow
 cow[other],cows
