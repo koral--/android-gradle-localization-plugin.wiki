@@ -3,7 +3,7 @@ Look at http://developer.android.com/guide/topics/resources/string-resource.html
 In a CSV/XLS(X) square brackets at the end of a name mean that is an array, not a single string. E.g. the following CSV part:
 
 ```csv
-planets_array[]  ,Mercury
+planets_array[],Mercury
 planets_array[],Venus
 ```
 Should produce the following XML:
@@ -11,7 +11,7 @@ Should produce the following XML:
 <string-array name="planets_array">
         <item>Mercury</item>
         <item>Venus</item>
-    </string-array>
+</string-array>
 ```
 Example of usage:
 ```java
